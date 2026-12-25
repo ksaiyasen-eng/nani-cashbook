@@ -710,7 +710,7 @@ dialog.ask::backdrop{background:rgba(20,20,20,.5)}
       <p id="cInfo" role="status" style="font-weight:600"></p>
       <div class="grid">
         <div><label class="v-label" for="cUrl">ລິ້ງ Apps Script</label><input class="v-input" id="cUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></div>
-        <div><label class="v-label" for="cTok">ລະຫັດເຊື່ອມຕໍ່ (token)</label><input class="v-input" type="password" id="cTok" autocomplete="off"></div>
+        <div><label class="v-label" for="cTok">ລະຫັດເຊື່ອມຕໍ່ (token)</label><input class="v-input" type="password" id="cTok" autocomplete="new-password"></div>
       </div>
       <div id="cloudErr" class="v-error" role="alert"></div>
       <div class="row" style="margin-top:12px"><button class="v-btn" type="submit">ບັນທຶກ ແລະ ສົ່ງດຽວນີ້</button><button class="v-btn" type="button" id="cGet">ດຶງຂໍ້ມູນຈາກ Drive</button></div>
@@ -1098,7 +1098,7 @@ $("bkCsv").onclick = () => {
   const head = ["#","ວັນທີ","ລະຫັດ","ຊື່ລະຫັດ","ເຂົ້າ/ອອກ","ຊ່ອງທາງ","ຈຳນວນ","ເລກບິນ","ລາຍລະອຽດ","ທະບຽນລົດ","ສະຖານະ","ຍອດເງິນສົດ","ຍອດ BCEL","ເອກະສານ"];
   const q = (v) => { let t = String(v ?? ""); if (typeof v === "string" && /^[=+\-@]/.test(t)) t = "'" + t; return `"${t.replace(/"/g,'""')}"`; };
   const lines = ledger().map(e => [e.id, e.date, e.code === TR ? "" : e.code, e.code === TR ? codeLabel(TR) : (codeOf(e.code)?.name || ""), e.type === "in" ? "ເງິນເຂົ້າ" : "ເງິນອອກ", e.ch === "cash" ? "ເງິນສົດ" : "BCEL", e.amt, e.bill, e.desc, e.veh || "", e.reversed ? "ຖືກກັບຄືນ" : e.revOf ? "ແຖວກັບຄືນ ຂອງ #" + e.revOf : "", e._cash, e._bank, e.doc || ""].map(q).join(","));
-  toast("ສົ່ງອອກແລ້ວ: nani-acct-" + todayISO() + ".csv ຢູ່ໃນໂຟນເດີ Downloads.");
+  toast("ສົ່ງອອກແລ້ວ: nani-acct-TRIAL-" + todayISO() + ".csv ຢູ່ໃນໂຟນເດີ Downloads.");
   download("nani-acct-TRIAL-" + todayISO() + ".csv", "﻿" + [head.map(q).join(","), ...lines].join("\r\n"), "text/csv;charset=utf-8");
 };
 $("bkPick").onclick = () => $("bkLoad").click();
@@ -1109,7 +1109,7 @@ $("bkLoad").onchange = async (ev) => {
   try { d = JSON.parse(await f.text()); } catch (e) { return alert("ໄຟລ໌ນີ້ບໍ່ແມ່ນໄຟລ໌ສຳຮອງ."); }
   d = clean(d);
   if (!d) return alert("ໄຟລ໌ນີ້ບໍ່ແມ່ນໄຟລ໌ສຳຮອງ ຂອງແອັບນີ້ ຫຼື ຂໍ້ມູນເສຍ. ບໍ່ໄດ້ປ່ຽນຫຍັງ.");
-  if (!await ask("ກູ້ຄືນຈະແທນທີ່ຂໍ້ມູນທັງໝົດໃນເຄື່ອງນີ້ (" + S.entries.length + " ແຖວ) ດ້ວຍໄຟລ໌ (" + d.entries.length + " ແຖວ).\nເດືອນທີ່ປິດ: ຕອນນີ້ " + (lastClosed() || "ບໍ່ມີ") + " → ໃນໄຟລ໌ " + (Object.keys(d.closed).sort().pop() || "ບໍ່ມີ") + ".\n" + (S.entries.length ? "ກົດ ກູ້ຄືນ ແລ້ວ ລະບົບຈະດາວໂຫຼດຂໍ້ມູນປັດຈຸບັນເກັບໄວ້ກ່ອນ (ໄຟລ໌ nani-acct-before-restore ໃນໂຟນເດີ Downloads). " : "") + "ສືບຕໍ່?", {safe: true, ok: "ກູ້ຄືນ ແທນຂໍ້ມູນທັງໝົດ"})) return;
+  if (!await ask("ກູ້ຄືນຈະແທນທີ່ຂໍ້ມູນທັງໝົດໃນເຄື່ອງນີ້ (" + S.entries.length + " ແຖວ) ດ້ວຍໄຟລ໌ (" + d.entries.length + " ແຖວ).\nເດືອນທີ່ປິດ: ຕອນນີ້ " + (lastClosed() || "ບໍ່ມີ") + " → ໃນໄຟລ໌ " + (Object.keys(d.closed).sort().pop() || "ບໍ່ມີ") + ".\n" + (S.entries.length ? "ກົດ ກູ້ຄືນ ແລ້ວ ລະບົບຈະດາວໂຫຼດຂໍ້ມູນປັດຈຸບັນເກັບໄວ້ກ່ອນ (ໄຟລ໌ nani-acct-TRIAL-before-restore ໃນໂຟນເດີ Downloads). " : "") + "ສືບຕໍ່?", {safe: true, ok: "ກູ້ຄືນ ແທນຂໍ້ມູນທັງໝົດ"})) return;
   if (S.entries.length) download("nani-acct-TRIAL-before-restore-" + todayISO() + ".json", JSON.stringify(S), "application/json"); // the confirm click counts as the user's click for the download
   const keep = S.changedAt; S = d; S.changedAt = keep; save(); cloudSet({replaced:S.changedAt}); formMode(); toast("ກູ້ຄືນແລ້ວ"); render();
 };
@@ -1119,7 +1119,7 @@ const CKEY = KEY + "-cloud"; // {url, token, known[], acked, at, replaced}: kept
 const cloud = () => { try { return JSON.parse(localStorage.getItem(CKEY)) || {}; } catch (e) { return {}; } };
 const cloudSet = (o) => localStorage.setItem(CKEY, JSON.stringify({...cloud(), ...o}));
 const CLOUD_ERR = {token:"ລະຫັດເຊື່ອມຕໍ່ບໍ່ຖືກ.", busy:"Drive ກຳລັງເຮັດວຽກ. ລອງໃໝ່.", local:"ບ່ອນເກັບໃນເຄື່ອງເຕັມ. ກົດ ສຳຮອງຂໍ້ມູນ ທັນທີ.", empty:"ໃນ Drive ຍັງບໍ່ມີຂໍ້ມູນ.", conflict:"ໃນ Drive ມີຂໍ້ມູນຈາກເຄື່ອງອື່ນ. ຍັງບໍ່ໄດ້ສົ່ງ: ກົດ ບັນທຶກ ແລະ ສົ່ງດຽວນີ້ ເພື່ອເລືອກ."};
-const cloudFail = (r) => CLOUD_ERR[r.err] || "ສົ່ງ ຫຼື ດຶງຂໍ້ມູນບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລະ ລິ້ງ.";
+const cloudFail = (r) => CLOUD_ERR[r.err] || "ສົ່ງ ຫຼື ດຶງຂໍ້ມູນບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລະ ລິ້ງ. ຖ້າອິນເຕີເນັດດີ: ກວດ Deploy → Who has access = Anyone.";
 let cloudT, cloudBusy = false, cloudMsg = "", cloudWarn = "";
 async function cloudCall(body){
   const c = cloud();
@@ -1155,6 +1155,7 @@ function cloudInfo(){
   el.textContent = !c.url ? "ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່" : cloudBusy ? "ກຳລັງສົ່ງ…" : cloudMsg || (!S.changedAt ? "ຍັງບໍ່ມີຂໍ້ມູນໃຫ້ສົ່ງ. ໃສ່ຍອດຍົກມາກ່ອນ." : c.acked === S.changedAt && c.at ? "ສົ່ງແລ້ວ: " + new Date(c.at).toLocaleString("en-GB") : "ມີລາຍການລໍຖ້າສົ່ງ");
   const m = cloudMsg || cloudWarn; $("cloudBan").innerHTML = m ? `<div class="banner bad">ສຳເນົາ Google Drive: ${esc(m)} ໄປທີ່ ຕັ້ງຄ່າ.</div>` : "";
   $("bkInfo").innerHTML = bkText();
+  if (!cloudMsg && !cloudBusy && c.acked && c.acked === S.changedAt) $("cloudErr").textContent = ""; // sent after all: drop an old error
 }
 $("cUrl").value = cloud().url || ""; $("cTok").value = cloud().token || "";
 $("cloudF").onsubmit = async (ev) => {
@@ -1166,7 +1167,8 @@ $("cloudF").onsubmit = async (ev) => {
   if (url !== cloud().url) cloudSet({known:[], acked:null, at:null});
   cloudSet({url, token, acked:null}); // always talk to Drive, so a wrong token shows now
   if (!S.changedAt) { // nothing to send yet: still check the link and token
-    const t = await cloudCall({action:"load"}); if (!t.ok && t.err !== "empty") return $("cloudErr").textContent = cloudFail(t);
+    $("cInfo").textContent = "ກຳລັງກວດ…";
+    const t = await cloudCall({action:"load"}); cloudInfo(); if (!t.ok && t.err !== "empty") return $("cloudErr").textContent = cloudFail(t);
     render(); return toast("ເຊື່ອມຕໍ່ແລ້ວ. ຍັງບໍ່ມີຂໍ້ມູນໃຫ້ສົ່ງ."); }
   let r = await cloudSend();
   if (r.err === "conflict" && await ask("ໃນ Drive ມີຂໍ້ມູນຈາກເຄື່ອງອື່ນ (" + r.rows + " ແຖວ). ເຄື່ອງນີ້ມີ " + S.entries.length + " ແຖວ.\nສົ່ງຂໍ້ມູນເຄື່ອງນີ້ໄປແທນ? ໄຟລ໌ເກົ່າຍັງເກັບໄວ້ໃນ Drive.", {ok:"ສົ່ງແທນ", safe:true})) r = await cloudSend(true);
@@ -1291,7 +1293,7 @@ $("mExport").onclick = async () => {
   });
   if (!rows.length) return toast(inCo ? "ທຸກແຖວຂອງເດືອນນີ້ ມີໃນໄຟລ໌ບໍລິສັດແລ້ວ: ບໍ່ມີຫຍັງຕ້ອງສົ່ງອອກ" : "ເດືອນນີ້ບໍ່ມີລາຍການ");
   if (!isClosed(ym + "-01") && !await ask("ເດືອນ " + ym + " ຍັງບໍ່ປິດ: ຂໍ້ມູນອາດຍັງບໍ່ຄົບ. ສົ່ງອອກຕໍ່?", {ok: "ສົ່ງອອກຕໍ່"})) return;
-  toast("ສົ່ງອອກແລ້ວ: nani-ແບບບໍລິສັດ-" + ym + ".csv (" + rows.length + " ແຖວ) ຢູ່ໃນໂຟນເດີ Downloads." + (inCo ? " ຂ້າມ " + inCo + " ແຖວ ທີ່ມີໃນໄຟລ໌ບໍລິສັດແລ້ວ." : ""));
+  toast("ສົ່ງອອກແລ້ວ: nani-TRIAL-ແບບບໍລິສັດ-" + ym + ".csv (" + rows.length + " ແຖວ) ຢູ່ໃນໂຟນເດີ Downloads." + (inCo ? " ຂ້າມ " + inCo + " ແຖວ ທີ່ມີໃນໄຟລ໌ບໍລິສັດແລ້ວ." : ""));
   download("nani-TRIAL-ແບບບໍລິສັດ-" + ym + ".csv", "\ufeff" + [head.map(q).join(","), ...rows].join("\r\n"), "text/csv;charset=utf-8");
 };
 ["lMonth","lQ","lWarn","mMonth","mWeek"].forEach(id => $(id).addEventListener("input", render));
